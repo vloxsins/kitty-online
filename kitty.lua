@@ -27,7 +27,7 @@
 local CONFIG = {
 	-- License server base URL, no trailing slash. Only used when REQUIRE_KEY is true.
 	-- Online / GitHub mode leaves this as the placeholder: no key gate, no server.
-	AUTH_URL = "https://psakss-ip-1-40-221-169-free.tunnelmole.net",
+	AUTH_URL = "https://YOUR-KITTY-AUTH-HOST",
 	-- "public" = download scripts straight from GitHub raw (online mode, used by LuaProtect).
 	-- "auth" = protected download from the license server (seller mode, needs AUTH_URL).
 	SCRIPT_DELIVERY = "public",
@@ -46,7 +46,7 @@ local CONFIG = {
 	-- Public URL of this loader (kitty.lua). After a launch the loader queues this same loadstring
 	-- with the executor's queue_on_teleport so joining a Rivals sub-place (FFA, 1v1, ...) starts
 	-- the script again by itself, with the saved key, no re-injection needed.
-	LOADER_URL = "https://raw.githubusercontent.com/vloxsins/kitty-loader/main/kitty.lua",
+	LOADER_URL = "https://raw.githubusercontent.com/vloxsins/kitty-online/main/kitty.lua",
 	-- Show the latest announcement card (with the owner's live Discord avatar) when the script starts.
 	NEWS = true,
 	NEWS_FILE = "kitty/seen_news.txt",
