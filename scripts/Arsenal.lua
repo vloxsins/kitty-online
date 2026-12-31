@@ -1,5 +1,5 @@
 -- Kitty Sploit
--- modern UI | key system | Rivals-ready | 19 games
+-- modern UI | Rivals-ready | 19 games
 local OFFLINE_FILES = {}
 local offlineDownload, offlineHttpGet, offlineRequest, offlineLoad, offlineScript
 do
@@ -35997,8 +35997,8 @@ do
 		end)
 	end
 
-	-- ---- auth/news endpoint ------------------------------------------------------------
-	local AUTH_URL = (type(env) == "table" and env.KittyAuth and env.KittyAuth.authUrl) or "https://psakss-ip-1-40-221-169-free.tunnelmole.net"
+	-- ---- news endpoint (public GitHub news.json) ----------------------------------------
+	local NEWS_URL = "https://raw.githubusercontent.com/vloxsins/kitty-online/main/news.json"
 
 	local function splitLines(text)
 		local out = {}
@@ -36121,19 +36121,16 @@ do
 
 			hp.LoadUpdates = function()
 				spawn(function()
-					local base = AUTH_URL
-					base = type(base) == "string" and (base:gsub("/+$", "")) or ""
-					if base == "" or base:find("YOUR-KITTY-AUTH-HOST", 1, true) or base:find("YOUR_", 1, true) then
-						pcall(origLoad)
-						return
-					end
-					local body = httpGet(base .. "/v1/news")
+					local body = httpGet(NEWS_URL)
 					local news = jsonDecode(body)
-					if type(news) == "table" and news.ok == true and type(news.announcements) == "table" then
-						renderKittyNews(news)
-					else
-						pcall(origLoad)
+					if type(news) == "table" and news.ok == true then
+						local list = news.announcements or (news.latest and { news.latest } or nil)
+						if type(list) == "table" and #list > 0 then
+							renderKittyNews({ announcements = list })
+							return
+						end
 					end
+					pcall(origLoad)
 				end)
 			end
 			return hp

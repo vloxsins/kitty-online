@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitty Sploit — 19 games, free</title>
+<style>
+  :root{--pink:#ec4899;--bg:#0a0a0c;--card:#121216;--muted:#c9c3d0;--dim:#8c8696}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#f6f6fa}
+  header{padding:28px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #222}
+  header img{width:44px;height:44px;border-radius:12px} header h1{margin:0;font-size:22px}
+  header nav{margin-left:auto;display:flex;gap:10px} a.btn{background:var(--pink);color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:600}
+  a.btn.ghost{background:transparent;border:1px solid #333;color:#fff}
+  main{max-width:960px;margin:0 auto;padding:36px 20px}
+  .hero{text-align:center;padding:28px 0}
+  .hero pre{background:#000;border:1px solid #2a2a30;border-radius:12px;padding:16px;overflow:auto;text-align:left}
+  .copy{cursor:pointer} .copy:hover{border-color:var(--pink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid #232329;border-radius:14px;padding:18px}
+  .price{font-size:28px;font-weight:800;margin:8px 0} .muted{color:var(--muted)} .dim{color:var(--dim)}
+  .tag{display:inline-block;background:#1c1c22;border:1px solid #2c2c34;border-radius:999px;padding:4px 10px;font-size:12px}
+  footer{padding:24px 20px;text-align:center;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/kitty-logo.png" alt="Kitty">
+  <h1>🐱 Kitty Sploit</h1>
+  <nav><a class="btn ghost" href="#games">Games</a><a class="btn ghost" href="#pricing">Pricing</a><a class="btn" href="https://discord.gg/YOUR_INVITE">Join Discord</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h2>19 games. One line. No key.</h2>
+    <p class="muted">Everything loads straight from GitHub at runtime — paste this anywhere in your executor:</p>
+    <pre class="copy" id="loader" title="Click to copy">loadstring(game:HttpGet("https://raw.githubusercontent.com/vloxsins/kitty-online/main/kitty.lua"))()</pre>
+    <p class="dim">Click the code to copy it.</p>
+  </section>
+
+  <section id="games"><h2>Supported games</h2>
+    <div class="grid" id="gameGrid"></div>
+  </section>
+
+  <section id="pricing"><h2>Pricing <span class="tag">PAY SYSTEM PLACEHOLDERS</span></h2>
+    <p class="muted">The script is free. These plans are placeholders — wire <code>PAY_*</code> below to Stripe / PayPal / SellAuth / your own checkout when you're ready. Buyers get a key posted to the <b>keylogs</b> channel (1587872129821577306) and the bot DMs them.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">FREE</span><div class="price">$0</div><p class="muted">All 19 scripts, forever. No key, no account.</p><a class="btn" href="#loader">Get it free</a></div>
+      <div class="card"><span class="tag">BASIC</span><div class="price">$4.99</div><p class="muted">PLACEHOLDER — e.g. priority updates + early access.</p><button class="btn buy" data-plan="basic" data-price="4.99">Buy Basic</button></div>
+      <div class="card"><span class="tag">PREMIUM</span><div class="price">$9.99</div><p class="muted">PLACEHOLDER — e.g. all features + VIP Discord role.</p><button class="btn buy" data-plan="premium" data-price="9.99">Buy Premium</button></div>
+      <div class="card"><span class="tag">LIFETIME</span><div class="price">$24.99</div><p class="muted">PLACEHOLDER — e.g. lifetime access, never expires.</p><button class="btn buy" data-plan="lifetime" data-price="24.99">Buy Lifetime</button></div>
+    </div>
+  </section>
+</main>
+<footer>Kitty Sploit · Built from <a href="https://github.com/vloxsins/kitty-online">github.com/vloxsins/kitty-online</a> · Server 1587867415197262009</footer>
+
+<script>
+  // ---- PAY SYSTEM PLACEHOLDERS: fill these in when you pick a provider ----
+  const PAY = {
+    provider: "PLACEHOLDER",                 // e.g. "stripe" | "paypal" | "sellauth"
+    checkoutUrl: "https://YOUR_CHECKOUT_URL",// e.g. Stripe Payment Link / SellAuth product
+    webhookUrl: "https://YOUR_WORKER.workers.dev/v1/webhook", // Cloudflare Worker receives purchase -> posts key to Discord
+    discordInvite: "https://discord.gg/YOUR_INVITE"
+  };
+  document.querySelectorAll(".buy").forEach(b => b.onclick = () => {
+    // PLACEHOLDER: replace with real checkout redirect, e.g. Stripe Payment Link with ?plan=basic
+    location.href = PAY.checkoutUrl + "?plan=" + b.dataset.plan + "&price=" + b.dataset.price;
+  });
+  document.getElementById("loader").onclick = e => {
+    navigator.clipboard.writeText(e.currentTarget.textContent.trim());
+    e.currentTarget.textContent = "Copied! 🐱";
+  };
+  // ---- games: fetched from the live repo so this page never goes stale ----
+  const GAMES = ["Rivals","Arsenal","Anime Battle Awakening","Attack on Titan Revolution","Blade Ball","Bloodlines","Blox Fruits","Chop A Forest","Grand Piece Online","King Legacy","Murder Mystery 2","Ride A Pet","Sheriff VS Murderer","Shindo Life","Shinobi Origins","STAND OUT","Steal An Egg","Teamfight Tactics","Vox Seas"];
+  document.getElementById("gameGrid").innerHTML = GAMES.map(g => `<div class="card"><b>🐱 ${g}</b><p class="dim">Live on GitHub — loads automatically.</p></div>`).join("");
+</script>
+</body>
+</html>

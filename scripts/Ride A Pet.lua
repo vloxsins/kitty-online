@@ -1,5 +1,5 @@
 -- Kitty Sploit
--- modern UI | key system | Rivals-ready | 19 games
+-- modern UI | Rivals-ready | 19 games
 local OFFLINE_FILES = {}
 local offlineDownload, offlineHttpGet, offlineRequest, offlineLoad, offlineScript
 do
@@ -39642,47 +39642,27 @@ local function hookKeyboardSounds()
 	end)
 end
 
-local AUTH_URL = (type(env) == "table" and env.KittyAuth and env.KittyAuth.authUrl) or "https://psakss-ip-1-40-221-169-free.tunnelmole.net"
+local NEWS_URL = "https://raw.githubusercontent.com/vloxsins/kitty-online/main/news.json"
 
 local kittyAttached = {}
 
 local function kittyPlanText()
-	local plan, exp
-	if type(env) == "table" and type(env.KittySession) == "table" then
-		plan = env.KittySession.plan
-		exp = env.KittySession.keyExpiresAt
-	end
-	if type(env) == "table" and type(env.KittyAuth) == "table" then
-		if plan == nil then plan = env.KittyAuth.plan end
-		if exp == nil then exp = env.KittyAuth.keyExpiresAt end
-	end
-	plan = type(plan) == "string" and plan ~= "" and plan or "Key"
-	if type(exp) == "number" and exp > 0 then
-		local ok, d = pcall(function() return os.date("!%Y-%m-%d", math.floor(exp / 1000)) end)
-		if ok then return "Plan: " .. plan .. " - expires " .. d end
-	end
-	return "Plan: " .. plan
+	return "Kitty Sploit - free for everyone"
 end
 
 local kittyNewsFetched = false
 local function loadKittyNews(L, titleLbl, bodyLbl)
-	local base = AUTH_URL
-	base = type(base) == "string" and (base:gsub("/+$", "")) or ""
-	if base == "" or base:find("YOUR-KITTY-AUTH-HOST", 1, true) or base:find("YOUR_", 1, true) then
-		if bodyLbl and bodyLbl.SetText then pcall(bodyLbl.SetText, bodyLbl, "Announcements render once the license server is configured.") end
-		return
-	end
 	if kittyNewsFetched then return end
 	kittyNewsFetched = true
 	spawn(function()
-		local body = httpGet(base .. "/v1/news")
+		local body = httpGet(NEWS_URL)
 		local news = jsonDecode(body)
 		if type(news) ~= "table" or news.ok ~= true then
 			if titleLbl and titleLbl.SetText then pcall(titleLbl.SetText, titleLbl, "Kitty Sploit") end
-			if bodyLbl and bodyLbl.SetText then pcall(bodyLbl.SetText, bodyLbl, "Could not reach the license server.") end
+			if bodyLbl and bodyLbl.SetText then pcall(bodyLbl.SetText, bodyLbl, "Could not reach news.json.") end
 			return
 		end
-		local list = news.announcements
+		local list = news.announcements or (news.latest and { news.latest } or nil)
 		if type(list) ~= "table" or #list == 0 then
 			if titleLbl and titleLbl.SetText then pcall(titleLbl.SetText, titleLbl, "Kitty Sploit") end
 			if bodyLbl and bodyLbl.SetText then pcall(bodyLbl.SetText, bodyLbl, "No announcements yet \" check the Discord for news.") end
