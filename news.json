@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "latest": {
+    "id": "v1-online",
+    "title": "Kitty Sploit is online",
+    "body": "All 19 scripts now load straight from GitHub. No key needed - just run the loader."
+  }
+}
