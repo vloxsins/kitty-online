@@ -40,29 +40,34 @@
     <div class="grid" id="gameGrid"></div>
   </section>
 
-  <section id="pricing"><h2>Pricing <span class="tag">PAY SYSTEM PLACEHOLDERS</span></h2>
-    <p class="muted">The script is free. These plans are placeholders — wire <code>PAY_*</code> below to Stripe / PayPal / SellAuth / your own checkout when you're ready. Buyers get a key posted to the <b>keylogs</b> channel (1587872129821577306) and the bot DMs them.</p>
+  <section id="pricing"><h2>Pricing <span class="tag">SELLAUTH</span></h2>
+    <p class="muted">The script is free. Paid plans are sold on <a href="https://sellauth.com">SellAuth</a> — fill in <code>PAY_*</code> below with your store + product links. On purchase, SellAuth's webhook posts the key to the <b>keylogs</b> channel (1587872129821577306) and the bot DMs the buyer.</p>
     <div class="grid">
       <div class="card"><span class="tag">FREE</span><div class="price">$0</div><p class="muted">All 19 scripts, forever. No key, no account.</p><a class="btn" href="#loader">Get it free</a></div>
-      <div class="card"><span class="tag">BASIC</span><div class="price">$4.99</div><p class="muted">PLACEHOLDER — e.g. priority updates + early access.</p><button class="btn buy" data-plan="basic" data-price="4.99">Buy Basic</button></div>
-      <div class="card"><span class="tag">PREMIUM</span><div class="price">$9.99</div><p class="muted">PLACEHOLDER — e.g. all features + VIP Discord role.</p><button class="btn buy" data-plan="premium" data-price="9.99">Buy Premium</button></div>
-      <div class="card"><span class="tag">LIFETIME</span><div class="price">$24.99</div><p class="muted">PLACEHOLDER — e.g. lifetime access, never expires.</p><button class="btn buy" data-plan="lifetime" data-price="24.99">Buy Lifetime</button></div>
+      <div class="card"><span class="tag">BASIC</span><div class="price">$4.99</div><p class="muted">Priority updates + early access. Sold on SellAuth.</p><a class="btn buy-link" data-product="basic" href="https://sellauth.com/YOUR_STORE/products/YOUR_BASIC_PRODUCT">Buy Basic</a></div>
+      <div class="card"><span class="tag">PREMIUM</span><div class="price">$9.99</div><p class="muted">All features + VIP Discord role. Sold on SellAuth.</p><a class="btn buy-link" data-product="premium" href="https://sellauth.com/YOUR_STORE/products/YOUR_PREMIUM_PRODUCT">Buy Premium</a></div>
+      <div class="card"><span class="tag">LIFETIME</span><div class="price">$24.99</div><p class="muted">Lifetime access, never expires. Sold on SellAuth.</p><a class="btn buy-link" data-product="lifetime" href="https://sellauth.com/YOUR_STORE/products/YOUR_LIFETIME_PRODUCT">Buy Lifetime</a></div>
     </div>
   </section>
 </main>
 <footer>Kitty Sploit · Built from <a href="https://github.com/vloxsins/kitty-online">github.com/vloxsins/kitty-online</a> · Server 1587867415197262009</footer>
 
 <script>
-  // ---- PAY SYSTEM PLACEHOLDERS: fill these in when you pick a provider ----
+  // ---- SellAuth: fill in your store + product links, then set the webhook in SellAuth's dashboard ----
   const PAY = {
-    provider: "PLACEHOLDER",                 // e.g. "stripe" | "paypal" | "sellauth"
-    checkoutUrl: "https://YOUR_CHECKOUT_URL",// e.g. Stripe Payment Link / SellAuth product
-    webhookUrl: "https://YOUR_WORKER.workers.dev/v1/webhook", // Cloudflare Worker receives purchase -> posts key to Discord
+    provider: "sellauth",
+    storeUrl: "https://sellauth.com/YOUR_STORE",       // your SellAuth storefront
+    products: {                                        // one URL per plan (SellAuth product pages)
+      basic:    "https://sellauth.com/YOUR_STORE/products/YOUR_BASIC_PRODUCT",
+      premium:  "https://sellauth.com/YOUR_STORE/products/YOUR_PREMIUM_PRODUCT",
+      lifetime: "https://sellauth.com/YOUR_STORE/products/YOUR_LIFETIME_PRODUCT",
+    },
+    webhookUrl: "https://YOUR_WORKER.workers.dev/v1/sellauth-webhook", // SellAuth -> Worker -> Discord keylogs + DM
     discordInvite: "https://discord.gg/YOUR_INVITE"
   };
-  document.querySelectorAll(".buy").forEach(b => b.onclick = () => {
-    // PLACEHOLDER: replace with real checkout redirect, e.g. Stripe Payment Link with ?plan=basic
-    location.href = PAY.checkoutUrl + "?plan=" + b.dataset.plan + "&price=" + b.dataset.price;
+  document.querySelectorAll(".buy-link").forEach(a => {
+    const url = PAY.products[a.dataset.product];
+    if (url) a.href = url;
   });
   document.getElementById("loader").onclick = e => {
     navigator.clipboard.writeText(e.currentTarget.textContent.trim());
