@@ -40,33 +40,33 @@
     <div class="grid" id="gameGrid"></div>
   </section>
 
-  <section id="pricing"><h2>Pricing <span class="tag">SELLAUTH</span></h2>
-    <p class="muted">The script is free. Paid plans are sold on <a href="https://sellauth.com">SellAuth</a> — fill in <code>PAY_*</code> below with your store + product links. On purchase, SellAuth's webhook posts the key to the <b>keylogs</b> channel (1587872129821577306) and the bot DMs the buyer.</p>
+  <section id="pricing"><h2>Pricing <span class="tag">STRIPE</span></h2>
+    <p class="muted">The script is free. Paid plans are sold through <a href="https://stripe.com">Stripe</a> Payment Links — fill in <code>PAY_*</code> below with your Payment Link URLs. On purchase, Stripe's webhook posts the key to the <b>keylogs</b> channel (1587872129821577306) and the bot DMs the buyer.</p>
     <div class="grid">
       <div class="card"><span class="tag">FREE</span><div class="price">$0</div><p class="muted">All 19 scripts, forever. No key, no account.</p><a class="btn" href="#loader">Get it free</a></div>
-      <div class="card"><span class="tag">BASIC</span><div class="price">$4.99</div><p class="muted">Priority updates + early access. Sold on SellAuth.</p><a class="btn buy-link" data-product="basic" href="https://sellauth.com/YOUR_STORE/products/YOUR_BASIC_PRODUCT">Buy Basic</a></div>
-      <div class="card"><span class="tag">PREMIUM</span><div class="price">$9.99</div><p class="muted">All features + VIP Discord role. Sold on SellAuth.</p><a class="btn buy-link" data-product="premium" href="https://sellauth.com/YOUR_STORE/products/YOUR_PREMIUM_PRODUCT">Buy Premium</a></div>
-      <div class="card"><span class="tag">LIFETIME</span><div class="price">$24.99</div><p class="muted">Lifetime access, never expires. Sold on SellAuth.</p><a class="btn buy-link" data-product="lifetime" href="https://sellauth.com/YOUR_STORE/products/YOUR_LIFETIME_PRODUCT">Buy Lifetime</a></div>
+      <div class="card"><span class="tag">BASIC</span><div class="price">$4.99</div><p class="muted">Priority updates + early access. Sold via Stripe.</p><a class="btn buy-link" data-product="basic" href="https://buy.stripe.com/YOUR_BASIC_PAYMENT_LINK">Buy Basic</a></div>
+      <div class="card"><span class="tag">PREMIUM</span><div class="price">$9.99</div><p class="muted">All features + VIP Discord role. Sold via Stripe.</p><a class="btn buy-link" data-product="premium" href="https://buy.stripe.com/YOUR_PREMIUM_PAYMENT_LINK">Buy Premium</a></div>
+      <div class="card"><span class="tag">LIFETIME</span><div class="price">$24.99</div><p class="muted">Lifetime access, never expires. Sold via Stripe.</p><a class="btn buy-link" data-product="lifetime" href="https://buy.stripe.com/YOUR_LIFETIME_PAYMENT_LINK">Buy Lifetime</a></div>
     </div>
   </section>
 </main>
 <footer>Kitty Sploit · Built from <a href="https://github.com/vloxsins/kitty-online">github.com/vloxsins/kitty-online</a> · Server 1587867415197262009</footer>
 
 <script>
-  // ---- SellAuth: fill in your store + product links, then set the webhook in SellAuth's dashboard ----
+  // ---- Stripe: create a Payment Link per plan in the Stripe Dashboard, paste the URLs here ----
   const PAY = {
-    provider: "sellauth",
-    storeUrl: "https://sellauth.com/YOUR_STORE",       // your SellAuth storefront
-    products: {                                        // one URL per plan (SellAuth product pages)
-      basic:    "https://sellauth.com/YOUR_STORE/products/YOUR_BASIC_PRODUCT",
-      premium:  "https://sellauth.com/YOUR_STORE/products/YOUR_PREMIUM_PRODUCT",
-      lifetime: "https://sellauth.com/YOUR_STORE/products/YOUR_LIFETIME_PRODUCT",
+    provider: "stripe",
+    paymentLinks: {                                    // one buy.stripe.com link per plan
+      basic:    "https://buy.stripe.com/YOUR_BASIC_PAYMENT_LINK",
+      premium:  "https://buy.stripe.com/YOUR_PREMIUM_PAYMENT_LINK",
+      lifetime: "https://buy.stripe.com/YOUR_LIFETIME_PAYMENT_LINK",
     },
-    webhookUrl: "https://YOUR_WORKER.workers.dev/v1/sellauth-webhook", // SellAuth -> Worker -> Discord keylogs + DM
+    webhookUrl: "https://YOUR_WORKER.workers.dev/v1/stripe-webhook", // Stripe checkout.session.completed -> Worker -> Discord keylogs + DM
+    webhookSecret: "whsec_YOUR_STRIPE_WEBHOOK_SECRET",  // verify the signature in the Worker
     discordInvite: "https://discord.gg/YOUR_INVITE"
   };
   document.querySelectorAll(".buy-link").forEach(a => {
-    const url = PAY.products[a.dataset.product];
+    const url = PAY.paymentLinks[a.dataset.product];
     if (url) a.href = url;
   });
   document.getElementById("loader").onclick = e => {
